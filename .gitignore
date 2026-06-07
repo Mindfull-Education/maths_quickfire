@@ -1,3 +1,10 @@
 # Binaries
 maths_quickfire
 maths_quickfire.exe
+
+# Coverage Reports
+cover.out
+coverage.out
+
+# Docker Notetaking
+docker.md
