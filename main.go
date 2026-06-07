@@ -1,6 +1,11 @@
 package main
 
+
+import (
+	"maths_quickfire/src"
+)
+
 func main() {
-	promptUser()
+	src.PromptUser()
 }
 

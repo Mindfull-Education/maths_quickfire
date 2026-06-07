@@ -1,4 +1,4 @@
-package main
+package src
 
 import (
 	"fmt"
@@ -12,13 +12,23 @@ const (
 	Subtraction                         // 1
 	Multiplication                      // 2
 	Division                            // 3
+
+	OperationCount
 )
 
-func promptUser() {
+func PromptUser() {
 
 	var n int
-	fmt.Println("Enter the number of problems you wish to solve")
-	fmt.Scan(&n)
+	for {
+		fmt.Println("Enter the number of problems you wish to solve")
+		fmt.Scan(&n)
+
+		if n > 0 {
+			break
+		}
+
+		fmt.Printf("Please enter a positive integer number of questions to solve \n")
+	}
 
 	if n == 1 {
 		fmt.Printf("You will have %d problem to solve \n", n)
@@ -30,7 +40,7 @@ func promptUser() {
 
 }
 
-func generateRandomMultiplicationQuestion() (int, int, int) {
+func GenerateRandomMultiplicationQuestion() (int, int, int) {
 
 	x := rand.Intn(15)
 	y := rand.Intn(15)
@@ -41,7 +51,7 @@ func generateRandomMultiplicationQuestion() (int, int, int) {
 
 }
 
-func generateRandomAdditionQuestion() (int, int, int) {
+func GenerateRandomAdditionQuestion() (int, int, int) {
 
 	x := rand.Intn(200)
 	y := rand.Intn(200)
@@ -52,7 +62,7 @@ func generateRandomAdditionQuestion() (int, int, int) {
 
 }
 
-func generateRandomSubtractionQuestion() (int, int, int) {
+func GenerateRandomSubtractionQuestion() (int, int, int) {
 
 	x := rand.Intn(200)
 	y := rand.Intn(200)
@@ -63,7 +73,7 @@ func generateRandomSubtractionQuestion() (int, int, int) {
 
 }
 
-func generateRandomDivisionQuestion() (int, int, int) {
+func GenerateRandomDivisionQuestion() (int, int, int) {
 
 	y := rand.Intn(14) + 1
 	answer := rand.Intn(15)
@@ -76,19 +86,19 @@ func generateRandomDivisionQuestion() (int, int, int) {
 
 }
 
-func chooseRandomGeneratorOperation() (int, int, int) {
+func ChooseRandomGeneratorOperation() (int, int, int) {
 	n := rand.Intn(4)
 	switch n {
 	case 0:
 
-		return generateRandomAdditionQuestion()
+		return GenerateRandomAdditionQuestion()
 
 	case 1:
-		return generateRandomSubtractionQuestion()
+		return GenerateRandomSubtractionQuestion()
 	case 2:
-		return generateRandomMultiplicationQuestion()
+		return GenerateRandomMultiplicationQuestion()
 	case 3:
-		return generateRandomDivisionQuestion()
+		return GenerateRandomDivisionQuestion()
 	}
 	return 0, 0, 0
 
@@ -113,7 +123,7 @@ func printQuestions(n int) {
 	var isCorrect bool
 	for i := 0; i < n; i++ {
 		fmt.Printf("Q%d): ", i + 1)
-		x, y, opCode := chooseRandomGeneratorOperation()
+		x, y, opCode := ChooseRandomGeneratorOperation()
 		var userAnswer int
 		fmt.Scan(&userAnswer)
 		isCorrect = validateAnswer(x, y, opCode, userAnswer)
@@ -126,7 +136,6 @@ func printQuestions(n int) {
 		}
 
 	}
-
 	fmt.Printf("\nGame Over! You got %d out of %d questions correct!\n", correctCount, n)
 }
 
